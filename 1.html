@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #clock{
+           background-color: black;
+        }   
+    </style>
+</head>
+<body>
+    <div id="clock"></div>
+    <script>
+        function z(x) {
+            if (x < 10) {
+                return "0" + x;
+            } else {
+                return x;
+            }
+        }
+        function tojpg(s1){
+            var i=s1.length;
+            var s2="";
+            for(var j=0;j<i;j++){
+                var c=s1.charAt(j);
+                if(c==" ")s2=s2+" "  
+                else s2=s2+"<img src='img/"+c+".jpg' height='60px'>";
+            }
+            return s2;
+        }
+       onload = function() {
+            setInterval(function() { 
+                var d1=new Date();
+                var s1=d1.getSeconds();
+                var m1=d1.getMinutes();
+                var h1=d1.getHours();
+                var y1=d1.getFullYear();
+                var mo1=d1.getMonth();  
+                var da1=d1.getDate();
+                var str1=y1+"a"+z(mo1)+"a"+z(da1)+" "+z(h1)+"b"+z(m1)+"b"+z(s1);    
+                clock.innerHTML=tojpg(str1);
+            }, 1000);
+        }   
+    </script>
+</body>
+</html>
